@@ -1,5 +1,7 @@
 # Postia Python SDK (`postia`)
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official Python 3.10+ SDK for the [Postia API](https://pub.postia.app). Zero runtime dependencies — built cleanly on the Python standard library with full type annotations.
 
 ## Installation
