@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import hashlib
 import hmac
 import json
@@ -69,10 +71,17 @@ class MeResponse(TypedDict, total=False):
     credits: int
 
 
-class Channel(TypedDict):
+class ChannelAccount(TypedDict):
+    title: str
+    external_id: str
+
+
+class Channel(TypedDict, total=False):
     channel_id: str
     network: str
     title: str
+    external_id: str
+    account: ChannelAccount
     active: bool
 
 
@@ -403,7 +412,7 @@ class PostiaClient:
         headers: dict[str, str] = {
             "Accept": "application/json, application/problem+json",
             "Authorization": f"Bearer {self.api_key}",
-            "User-Agent": "postia-python/1.0.0",
+            "User-Agent": "postia-python/1.1.0",
         }
         if method in ("POST", "PATCH") and idempotency_key is not None:
             headers["Idempotency-Key"] = idempotency_key
@@ -780,13 +789,33 @@ class PostiaClient:
         self,
         *,
         days: int | None = None,
-        channel_id: str | None = None,
+        channel_id: str | list[str] | None = None,
+        network: str | list[str] | None = None,
+        from_: str | date | None = None,
+        to: str | date | None = None,
     ) -> AnalyticsResponse:
-        """`GET /v1/analytics` — Get publishing counts and audience series (`analytics:read`)."""
+        """`GET /v1/analytics` — Get publishing counts and audience series (`analytics:read`).
+
+        Filter by period (`from_`/`to`, ISO 8601 or `date`/`datetime`; `from_`
+        overrides `days`), by network and by channel. Lists are sent comma-separated.
+        """
+
+        def csv(v: str | list[str] | None) -> str | None:
+            return ",".join(v) if isinstance(v, (list, tuple)) else v
+
+        def iso(v: str | date | None) -> str | None:
+            return v.isoformat() if isinstance(v, date) else v
+
         return self._request(
             "GET",
             "/v1/analytics",
-            query={"days": days, "channel_id": channel_id},
+            query={
+                "days": days,
+                "channel_id": csv(channel_id),
+                "network": csv(network),
+                "from": iso(from_),
+                "to": iso(to),
+            },
         )
 
     # ---- Webhooks ----

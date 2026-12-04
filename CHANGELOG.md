@@ -2,6 +2,17 @@
 
 All notable changes to the Postia Python SDK (`postia`) will be documented in this file.
 
+## [1.1.0] - 2026-12-04
+
+### Added
+
+- Analytics filters: period (`from` / `to`), networks and several channels at once.
+- Channel `external_id` (username or id on the network) and `account` (the connected account of a destination).
+
+### Changed
+
+- A destination channel's `title` is now its own name instead of "account / destination".
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

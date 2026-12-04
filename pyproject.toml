@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "postia"
-version = "1.0.0"
+version = "1.1.0"
 description = "Official Python SDK for the Postia API — write, schedule, and publish social media posts."
 readme = "README.md"
 license = "MIT"
