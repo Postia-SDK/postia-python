@@ -2,6 +2,12 @@
 
 All notable changes to the Postia Python SDK (`postia`) will be documented in this file.
 
+## [1.2.0] - 2026-12-22
+
+### Added
+
+- Types for `posts` in the analytics response: views, reach, likes, comments, shares, saves and clicks, in total and per post. A number the network does not give is null.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

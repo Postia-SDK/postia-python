@@ -176,9 +176,41 @@ class AnalyticsAudienceSeries(TypedDict):
     points: list[AnalyticsAudiencePoint]
 
 
+class AnalyticsPostNumbers(TypedDict):
+    """None means the network does not give that number."""
+
+    views: int | None
+    reach: int | None
+    likes: int | None
+    comments: int | None
+    shares: int | None
+    saves: int | None
+    clicks: int | None
+
+
+class AnalyticsPost(AnalyticsPostNumbers):
+    post_id: str
+    channel_id: str | None
+    network: str | None
+    title: str | None
+    text: str
+    url: str | None
+    published_at: str
+    read_at: str
+
+
+class AnalyticsPosts(TypedDict):
+    """Totals over the `measured` posts, and the 20 most recent of them."""
+
+    measured: int
+    totals: AnalyticsPostNumbers
+    posts: list[AnalyticsPost]
+
+
 class AnalyticsResponse(TypedDict, total=False):
     publishing: AnalyticsPublishing
     audience: list[AnalyticsAudienceSeries]
+    posts: AnalyticsPosts
 
 
 class Webhook(TypedDict, total=False):
@@ -412,7 +444,7 @@ class PostiaClient:
         headers: dict[str, str] = {
             "Accept": "application/json, application/problem+json",
             "Authorization": f"Bearer {self.api_key}",
-            "User-Agent": "postia-python/1.1.0",
+            "User-Agent": "postia-python/1.2.0",
         }
         if method in ("POST", "PATCH") and idempotency_key is not None:
             headers["Idempotency-Key"] = idempotency_key
@@ -794,7 +826,7 @@ class PostiaClient:
         from_: str | date | None = None,
         to: str | date | None = None,
     ) -> AnalyticsResponse:
-        """`GET /v1/analytics` — Get publishing counts and audience series (`analytics:read`).
+        """`GET /v1/analytics` — Get publishing counts, audience series and post numbers (`analytics:read`).
 
         Filter by period (`from_`/`to`, ISO 8601 or `date`/`datetime`; `from_`
         overrides `days`), by network and by channel. Lists are sent comma-separated.

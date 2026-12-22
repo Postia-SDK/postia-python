@@ -5,6 +5,9 @@ from .client import (
     DEFAULT_TIMEOUT,
     AnalyticsAudiencePoint,
     AnalyticsAudienceSeries,
+    AnalyticsPost,
+    AnalyticsPostNumbers,
+    AnalyticsPosts,
     AnalyticsPublishing,
     AnalyticsResponse,
     Channel,
@@ -40,6 +43,9 @@ __all__ = [
     "DEFAULT_TIMEOUT",
     "AnalyticsAudiencePoint",
     "AnalyticsAudienceSeries",
+    "AnalyticsPost",
+    "AnalyticsPostNumbers",
+    "AnalyticsPosts",
     "AnalyticsPublishing",
     "AnalyticsResponse",
     "Channel",
@@ -70,4 +76,4 @@ __all__ = [
     "verify_webhook_signature",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
